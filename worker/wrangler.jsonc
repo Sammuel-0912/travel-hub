@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "travel-hub",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // 只開放自訂網域（前面有 Cloudflare Access）；關掉 workers.dev 與預覽網址，避免繞過登入
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "travel.samyy.info", "custom_domain": true }],
+
+  "assets": {
+    "directory": "../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "travel-hub",
+      "database_id": "ae153496-d86c-48aa-9a9d-6c730677f2be",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "GEMINI_MODEL_TEXT": "gemini-3.5-flash-lite",
+    "GEMINI_MODEL_VISION": "gemini-3.5-flash",
+    "GEMINI_MODEL_TEXT_FALLBACK": "gemini-3.1-flash-lite",
+    "GEMINI_MODEL_VISION_FALLBACK": "gemini-3.5-flash-lite",
+    "GEMINI_THINKING_LEVEL": "low",
+    // Cloudflare Access 設定完成後填入；沒填時 API 一律拒絕（fail closed）
+    "ACCESS_TEAM_DOMAIN": "sparkling-heart-8803.cloudflareaccess.com",
+    "ACCESS_AUD": "38decda7d8ab332c8af9b6ee5199c880c15d6290e0f48c9ed3e56228659835ff"
+  },
+
+  "observability": { "enabled": true }
+}

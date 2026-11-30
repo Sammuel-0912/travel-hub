@@ -1,0 +1,4 @@
+# 本機 `wrangler dev` 用；複製成 .dev.vars
+GEMINI_API_KEY=
+# 只在本機略過 Cloudflare Access 驗證。絕對不要在正式環境設定。
+ALLOW_UNAUTHENTICATED=1

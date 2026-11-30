@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/srv/data          # travel.db 在這裡，備份這個資料夾即可
+    ports:
+      - "127.0.0.1:8000:8000"     # 只綁本機，由 Tailscale / 反向代理對外

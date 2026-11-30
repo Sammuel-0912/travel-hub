@@ -1,0 +1,26 @@
+[project]
+name = "travel-hub"
+version = "0.1.0"
+description = "私人旅遊行程中樞：行程時間軸、行程問答、菜單解析"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "google-genai>=3.6.1",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.34",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
