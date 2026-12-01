@@ -5,3 +5,15 @@ __pycache__/
 data/
 frontend/node_modules/
 frontend/dist/
+
+# 機密與本機設定
+.env.*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+credentials*.json
+backup*.sql
+.claude/settings.local.json
